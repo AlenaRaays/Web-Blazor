@@ -1,0 +1,55 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Home</PageTitle>
+
+<div class="container-fluid vh-100">
+    <div class="row h-100">
+        <div class="col-md-6 bg-light p-4 border-end overflow-auto">
+            <h4 class="mb-4 ">Настройки</h4>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Заголовок</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Размер заголовка</label>
+
+                        <select class="form-select" @bind="headingSize">
+                            <option value="h1">H1 - Большой</option>
+                            <option value="h2">H2 - Средний</option>
+                            <option value="h3">H3 - Маленький</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 bg-dark p-4 border-end overflow-auto">
+            <h4 class="mb-4 ">Демонстрация</h4>
+
+            @switch (headingSize)
+            {
+                case "h1":
+                    <h1 style="color:@textColor; font-size:@(fontSize * 2)px; position:center">Пример</h1>
+                    break;
+                case "h2":
+                    <h2 style="color:@textColor; font-size:@(fontSize * 1.5)px; position:center">Пример</h2>
+                    break;
+                case "h3":
+                    <h3 style="color:@textColor; font-size:@(fontSize)px; position:center">Пример</h3>
+                    break;
+            }
+        </div>
+    </div>
+</div>
+
+@code{
+    private string headingSize = "h2";
+    private string backgC = "#FAFFFF";
+    private string buttonStyle = "btn-primary";
+    private string textColor = "#FFFFFF";
+    private int fontSize = 16;
+
+    private void ResetCBg()
+    {
+        backgC = "#FFFFFF";
+    }
+}
